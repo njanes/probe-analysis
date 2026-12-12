@@ -45,7 +45,7 @@ OUT.mkdir(exist_ok=True)
 beads = pd.read_csv(RESULTS / "bead_measurements.csv")
 log = pd.read_csv(RESULTS / "segmentation_log.csv", index_col="file")
 MAX = S.MAX_IMAGES_PER_WELL
-BUFFER, NEGCTRL, PROBE = "Buffer only", "Negative control", "Probe"   # the treatment names the tests look for
+ANNEXIN, NEGCTRL, PROBE = "Annexin-V", "Negative control", "Probe"   # the treatment names the tests look for
 report, warnings = [], []
 
 
@@ -265,7 +265,7 @@ say(summary[["treatment", "n_wells", "F_before_mean", "F_after_mean", "dF_mean",
 # The well is the replicate; outcome = each well's change in bead fluorescence (dF). Three tests, each
 # answering one question of the study (reasons in README.md), plus the mean change with 95% CI. Each runs
 # when the study has the treatments it needs:
-#   Test 1  Dunnett's test, each probe dilution vs buffer (did the probe do more than buffer?)
+#   Test 1  Dunnett's test, each probe dilution vs annexin-V (did the probe do more than annexin-V?)
 #   Test 2  Welch's t-test, probe vs negative control at the same dilution (is the binding specific?)
 #   Test 3  Spearman rank correlation over all probe dilutions (does binding grow with less dilution?)
 say("\nStatistics: well values (the replicate); outcome = each well's change from its own before images.")
@@ -278,16 +278,16 @@ for r in summary.itertuples():
         if r.n_wells > 1 else "(1 well, so no SD or CI)"))
 dF = {t: wells.loc[wells["treatment"] == t, "dF"].to_numpy() for t in ORDER}
 probes = [t for t in ORDER if t.startswith(PROBE + " 1:")]
-if BUFFER in dF and probes:
-    test = stats.dunnett(*[dF[t] for t in probes], control=dF[BUFFER], random_state=0)
+if ANNEXIN in dF and probes:
+    test = stats.dunnett(*[dF[t] for t in probes], control=dF[ANNEXIN], random_state=0)
     ci = test.confidence_interval()
-    say(f"Test 1. Did each probe dilution change the beads more than buffer alone? "
+    say(f"Test 1. Did each probe dilution change the beads more than annexin-V? "
         f"(Dunnett's test, corrected for {len(probes)} comparisons)")
     for i, t in enumerate(probes):
-        say(f"  {t:14s} {dF[t].mean() - dF[BUFFER].mean():+8.1f} counts vs buffer "
+        say(f"  {t:14s} {dF[t].mean() - dF[ANNEXIN].mean():+8.1f} counts vs annexin-V "
             f"(95% CI {ci.low[i]:.1f} to {ci.high[i]:.1f}), p = {fmt_p(test.pvalue[i])}")
 else:
-    say(f"Test 1 (each probe dilution vs buffer) not run: it needs a '{BUFFER}' treatment and probe dilutions.")
+    say(f"Test 1 (each probe dilution vs annexin-V) not run: it needs an '{ANNEXIN}' treatment and probe dilutions.")
 pairs = [(neg, at_same_dilution(neg)) for neg in ORDER
          if neg.startswith(NEGCTRL + " 1:") and min(len(dF[neg]), len(dF.get(at_same_dilution(neg), []))) >= 2]
 if pairs:

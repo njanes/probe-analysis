@@ -7,11 +7,12 @@ follow it are analysed without changing anything here.
 # Treatment word in the file names -> treatment name, in display order (controls first). A word with a dilution
 # ("probe-1to400") is read as the word before "-1to" with the dilution added ("Probe 1:400"), and each is shown
 # from most to least diluted. Words are read in lower case without spaces; a word set to None is not analysed.
-# The tests look for the names "Buffer only", "Negative control 1:N" and "Probe 1:N" (README.md).
-GROUPS = {"buffer": "Buffer only", "negctrl": "Negative control", "probe": "Probe"}
+# The tests look for the names "Annexin-V", "Negative control 1:N" and "Probe 1:N" (README.md). W10 to W12 held
+# annexin-V in its binding buffer; their file-name word stays "buffer", the word the images were saved under.
+GROUPS = {"buffer": "Annexin-V", "negctrl": "Negative control", "probe": "Probe"}
 
 # Treatment names shown differently in the figures
-FIGURE_NAMES = {"Buffer only": "Annexin-V"}
+FIGURE_NAMES = {}
 
 # Images in the folder that should not be analysed, and why ({"file name": "reason"}).
 # Background images (position "background") are left out without being listed here.
@@ -25,7 +26,7 @@ MAX_IMAGES_PER_WELL = 3
 SATURATION = 4095                  # detector maximum (12-bit); a bead with any pixel at it is saturated
 
 # Fig2, the before/after bar chart: its treatments, in order
-BEFORE_AFTER = ["Buffer only", "Negative control 1:3333", "Probe 1:3333"]
+BEFORE_AFTER = ["Annexin-V", "Negative control 1:3333", "Probe 1:3333"]
 
 # Treatments in the other figures: treatment names (a name without its dilution, such as "Probe", takes in all of
 # its dilutions), or None for every treatment

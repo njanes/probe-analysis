@@ -64,8 +64,8 @@ DOT = dict(shape="circle", filled=True, fill=INK, stroke="white", strokeWidth=0.
 
 
 def x_label(t):
-    """A treatment's label, as lines: its name in settings.FIGURE_NAMES if it has one ("Buffer only" as
-    "Annexin-V"), the probe by its dilution alone ("1:400"), another treatment with a dilution by the dilution
+    """A treatment's label, as lines: its name in settings.FIGURE_NAMES if it has one, the probe by its
+    dilution alone ("1:400"), another treatment with a dilution by the dilution
     with its name below it ("1:3333", "Negative control"), and a name with a note in brackets on two lines."""
     kind, _, dilution = t.partition(" 1:")
     if t in S.FIGURE_NAMES:

@@ -38,8 +38,8 @@ SATURATION = 4095                  # detector maximum (12-bit); a bead with any 
 OTHER_STUDIES = {"exp1": "exp1"}
 
 # Before/after bar charts with a dot per well: chart name -> {bar: the treatments whose wells the bar holds}. Fig2
-# is exp1's fig2 with this run's annexin-V and 1:3333 wells added (exp1's buffer-only wells are its annexin-V);
-# fig5 shows this run, its 1:1000 bar holding exp1's 1:1000 wells and W10, and fig5b is fig5 without BSA.
+# is exp1's fig2 with this run's annexin-V and 1:3333 wells added; fig5 shows this run, its 1:1000 bar holding
+# exp1's 1:1000 wells and W10, and fig5b is fig5 without BSA.
 FIRST_RUN_WITHOUT_BSA = {
     "Negative control (MFG-E8)": ["Negative control (MFG-E8)"],
     "Negative control (GFP)": ["Negative control (GFP)"],
@@ -47,7 +47,7 @@ FIRST_RUN_WITHOUT_BSA = {
 }
 BEFORE_AFTER = {
     "fig2_before_after": {
-        "Annexin-V": ["Buffer only, exp1", "Annexin-V"],
+        "Annexin-V": ["Annexin-V, exp1", "Annexin-V"],
         "Negative control 1:3333": ["Negative control 1:3333, exp1"],
         "Probe 1:3333": ["Probe 1:3333, exp1", "Probe 1:3333"],
     },

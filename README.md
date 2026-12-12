@@ -2,7 +2,7 @@
 
 Analysis of confocal images (Olympus FV3000, .oir files) of silica beads before and after treatment
 with a fluorescent probe, from two experiments analysed together: experiment 1 (dilutions 1:400, 1:200
-and 1:100, against buffer only) and experiment 2 (dilutions 1:100000 to 1:1000, against a negative
+and 1:100, against annexin-V) and experiment 2 (dilutions 1:100000 to 1:1000, against a negative
 control). The aim: measure how much probe binds the beads, whether the binding is specific, how it
 depends on the dilution, and the signal-to-noise ratio (SNR).
 
@@ -22,9 +22,9 @@ images: **exp1** is this first study (its two runs are called experiment 1 and e
   the probe wells (fig1, R² = 0.98).
 - **At 1:200 nearly every bead binds probe** (99% of beads positive), against 71% at 1:3333 and 4% at
   1:10000; all three differ significantly from each other (fig3).
-- **Every dilution from 1:1000 to 1:100 raised bead fluorescence far beyond buffer** (1,233 to 2,183
-  counts more than buffer alone; p < 0.0001 for each). At 1:3333 and more dilute, the change did not
-  differ significantly from buffer's (145 counts).
+- **Every dilution from 1:1000 to 1:100 raised bead fluorescence far beyond annexin-V** (1,233 to 2,183
+  counts more than annexin-V; p < 0.0001 for each). At 1:3333 and more dilute, the change did not
+  differ significantly from annexin-V's (145 counts).
 - **The top of the curve can't be measured with these settings:** 43% of beads at 1:1000 and 61 to
   64% at 1:400 to 1:100 reached the detector's maximum, which caps their signal. Differences between
   1:400, 1:200 and 1:100 can't be judged.
@@ -42,7 +42,7 @@ images: **exp1** is this first study (its two runs are called experiment 1 and e
 | W1 to W3 | Probe 1:400 |
 | W4 to W6 | Probe 1:200 |
 | W7 to W9 | Probe 1:100 |
-| W10 to W12 | Buffer only (annexin-V binding buffer) |
+| W10 to W12 | Annexin-V, in its binding buffer |
 
 **Experiment 2** (before and after treatment on the same day)
 
@@ -70,13 +70,13 @@ images: **exp1** is this first study (its two runs are called experiment 1 and e
 | Measure each bead | Signal = mean of the bead's outer ring minus the local background just around it. | The probe binds at the bead surface. Subtracting the local background removes free probe in the surrounding liquid and uneven illumination. |
 | Compare before and after | Each well's after-treatment beads were compared with the **same well's** before-treatment beads, as a population. In experiment 2's W4 and W5, the one set of before images is the baseline for each of the three dilutions. | The fields differ between timepoints, so beads can't be paired, but each well still serves as its own baseline. |
 | Treat the well as the replicate | Beads were averaged per image, images per well; statistics use 28 well values from 24 wells (2 or 3 per treatment). | Beads in one well share its pipetting, incubation and imaging, so they aren't independent. Treating hundreds of beads as separate samples would overstate certainty. |
-| Combine the experiments | Both experiments were measured and analysed together as one set. Each well is identified by its number and treatment (the two experiments reuse well numbers, always for different treatments). | One dilution-response from 1:100000 to 1:100, with every dilution compared with the same buffer wells. |
+| Combine the experiments | Both experiments were measured and analysed together as one set. Each well is identified by its number and treatment (the two experiments reuse well numbers, always for different treatments). | One dilution-response from 1:100000 to 1:100, with every dilution compared with the same annexin-V wells. |
 | Choose the outcome | Each well's change in mean bead fluorescence (after minus before). | Fluorescence is the measure named in the study's aim. |
 | Express the change as % fluorescence (fig1) | Each well's change as a percentage of the mean change at the strongest dilution (1:100). | Puts the dilution-response on a 0 to 100% scale. |
 | Fit a dilution-response curve (fig1) | A 4-parameter logistic curve fitted to the well values: y = bottom + (top − bottom) / (1 + (D / D50)^hill), where 1:D is the dilution. | The standard model for a response that rises from a floor to a plateau; D50 is the dilution that gives half of the maximum. |
 | Count positive beads (fig3) | A bead is positive if its signal is above the mean + 3 SD of all untreated (before-treatment) beads, 68.5 counts; each well's percentage is averaged over its images. | Only 2 of the 719 untreated beads (0.3%) pass this cutoff, so a positive bead has clearly bound probe. |
 | Compare the groups in the bar charts (figs 2 and 3) | Fig 2: each treatment's before and after compared with a paired t-test on its wells, and the probe's after-treatment fluorescence compared with the negative control's at the same dilution (Welch's t-test). Fig 3: the dilutions' % of positive beads compared pairwise with Tukey's test. | The paired test uses each well as its own baseline. Welch's test doesn't assume the two groups vary equally. Tukey's test compares every pair of groups and corrects for making several comparisons. |
-| Test 1: probe dilutions vs buffer | Dunnett's test on the change, comparing each probe dilution with buffer only. | Buffer wells changed too, so the probe's effect is the change beyond buffer. Dunnett's test is built for several treatments against one control and corrects for making 8 comparisons. |
+| Test 1: probe dilutions vs annexin-V | Dunnett's test on the change, comparing each probe dilution with the annexin-V wells. | The only comparison group in experiment 1, so each dilution is measured against an established PS probe, not against a vehicle: the study has no untreated control. Dunnett's test is built for several treatments against one reference and corrects for making 8 comparisons. |
 | Test 2: probe vs negative control | Welch's t-test on the change, probe against the negative control at the same dilution (1:3333). | The negative control at the same dilution shows how much signal comes without specific binding. Welch's version doesn't assume the two groups vary equally. |
 | Test 3: dilution trend | Spearman rank correlation of the change with the amount of probe, over all 8 probe dilutions (22 well values). | One test of whether binding grows as the probe is less diluted, across both experiments. Rank-based, because the detector caps the top of the curve, so the relation isn't a straight line. |
 
@@ -102,7 +102,7 @@ out 42% of the beads found before treatment and 29% after.
 
 ## What was found
 
-In the figures, buffer only is labelled Annexin-V, and each probe treatment by its dilution alone.
+In the figures, each probe treatment is labelled by its dilution alone.
 
 ### Images
 
@@ -118,7 +118,7 @@ brightness follows the dilution.
 
 | Treatment | Before (counts) | After (counts) | Change (95% CI) | Beads at detector maximum |
 |---|---|---|---|---|
-| Buffer only | 26 | 171 | 145 (−141 to 431) | 0% |
+| Annexin-V | 26 | 171 | 145 (−141 to 431) | 0% |
 | Negative control 1:3333 | 22 | 38 | 16 (−5 to 38) | 0% |
 | Probe 1:100000 | 25 | 21 | −4 (−7 to −1) | 0% |
 | Probe 1:10000 | 29 | 31 | 2 (−113 to 117) | 0% |
@@ -131,9 +131,9 @@ brightness follows the dilution.
 
 1:5000 and 1:10000 have only 2 wells each, so their confidence intervals are very wide.
 
-**Test 1, each probe dilution compared with buffer (Dunnett's test):**
+**Test 1, each probe dilution compared with annexin-V (Dunnett's test):**
 
-| Dilution | Change beyond buffer (95% CI) | p |
+| Dilution | Change beyond annexin-V (95% CI) | p |
 |---|---|---|
 | 1:100000 | −149 counts (−576 to 278) | 0.86 |
 | 1:10000 | −143 counts (−620 to 334) | 0.93 |
@@ -144,10 +144,11 @@ brightness follows the dilution.
 | 1:200 | +1,987 counts (1,560 to 2,414) | < 0.0001 |
 | 1:100 | +2,183 counts (1,756 to 2,610) | < 0.0001 |
 
-From 1:1000 to 1:100 the probe raised bead fluorescence far more than buffer did. At 1:3333 and more
-dilute, the change did not differ significantly from buffer's (145 counts). The buffer wells were all
-in experiment 1, so the experiment 2 dilutions are compared with a control from another run; Test 2
-compares 1:3333 with a negative control imaged alongside it.
+From 1:1000 to 1:100 the probe raised bead fluorescence far more than annexin-V did. At 1:3333 and more
+dilute, the change did not differ significantly from annexin-V's (145 counts). The annexin-V wells were
+all in experiment 1, so the experiment 2 dilutions are compared with a group from another run, and that
+group is itself a PS-binding reagent rather than a vehicle; Test 2 compares 1:3333 with a negative
+control imaged alongside it.
 
 **Test 2, probe compared with the negative control at 1:3333 (Welch's t-test):** +227 counts
 (95% CI 103 to 351), p = 0.015. The probe binds the beads beyond what the negative control shows.
@@ -180,7 +181,7 @@ detector maximum. The curve's midpoint, half of the maximum, is at about 1:1200.
 Mean bead fluorescence of the wells before (open bars) and after (filled bars) treatment, ± SD, with a
 dot for each well. Before
 treatment all three groups are at 22 to 28 counts. After, the probe at 1:3333 rises to 271 counts and
-the negative control at the same dilution only to 38. The Annexin-V (buffer only) wells rose to 171
+the negative control at the same dilution only to 38. The annexin-V wells rose to 171
 on average, but very unevenly (SD 117).
 
 Brackets over each pair compare before with after (paired t-test); the bracket above compares the
@@ -221,7 +222,7 @@ the beads in each image, the images in each well, then the wells).
 
 | Treatment | SNR before | SNR after | Background after (counts) |
 |---|---|---|---|
-| Buffer only | 5.4 | 32 | 32 |
+| Annexin-V | 5.4 | 32 | 32 |
 | Negative control 1:3333 | 4.6 | 7.0 | 33 |
 | Probe 1:100000 | 5.2 | 4.3 | 29 |
 | Probe 1:10000 | 6.2 | 6.3 | 32 |
@@ -243,12 +244,12 @@ and saturation caps the SNR of the brightest beads as well.
 | Limitation | Effect | For future experiments |
 |---|---|---|
 | Detector saturation (43% of beads at 1:1000, 61 to 64% at 1:400 to 1:100) | Fluorescence and SNR are underestimated at the top of the curve; differences between 1:400, 1:200 and 1:100 can't be judged. | Lower the detector voltage or laser power so the brightest beads stay below the maximum; set it on the least-diluted wells first and use the same setting for every well. |
-| Experiments run separately with no dilution in common, and different controls | The step between 1:400 (experiment 1) and 1:1000 (experiment 2) mixes dilution with differences between the runs, and the experiment 2 dilutions are compared with experiment 1's buffer wells; buffer and negative control can't be compared with each other. | Repeat at least one dilution (for example 1:1000) and both controls in every experiment. |
+| Experiments run separately with no dilution in common, and different controls | The step between 1:400 (experiment 1) and 1:1000 (experiment 2) mixes dilution with differences between the runs, and the experiment 2 dilutions are compared with experiment 1's annexin-V wells; annexin-V and the negative control can't be compared with each other. | Repeat at least one dilution (for example 1:1000) and both controls in every experiment. |
 | Only 2 or 3 wells per treatment | Only large effects can reach significance; 1:5000 and 1:10000, with 2 wells, have very wide confidence intervals. | Use at least 3 wells per treatment, ideally more. |
 | Experiment 2's W4 and W5: one set of before images for three dilutions | Their three results share a baseline, so they aren't fully independent; they were treated as separate portions. | Give each dilution its own wells, each with its own before images. |
 | Few beads in the negative-control wells, among much debris | The negative control rests on 4 to 10 beads per well and timepoint, so it is less precise. | Check bead density and cleanliness of the control wells before imaging. |
 | Before and after at different fields of view | Beads can't be paired, so only population averages are compared. | Save the stage positions and re-image the same fields after treatment. |
-| Buffer-only beads brightened in experiment 1 (26 to 171 counts) | Part of every experiment 1 change is not due to the probe; handled by comparing with buffer. | Include an untreated well imaged at both timepoints, and a fluorescence reference slide to check instrument drift between experiments. |
+| The annexin-V wells, the only comparison group in experiment 1, brightened (26 to 171 counts) | They are an active PS probe, not a vehicle, so they cannot show how much of each change belongs to the handling. | Include an untreated well imaged at both timepoints, and a fluorescence reference slide to check instrument drift between experiments. |
 | In experiment 1, W4's first after-treatment images looked untreated | If its probe was added late, W4 incubated for less time than the other wells. | Record the treatment time of each well. |
 | Out-of-focus beads, many in clumps of stacked beads | Left out, so fewer beads are measured per well. | Let beads settle fully before imaging, use fewer beads per well to avoid stacking, and focus on the bead equator. |
 | Experiment 1 file labelling errors and missing positions | Corrected from the plate map; some wells have 2 images instead of 3. | Use file codes that match the dilutions and check each well's name before saving. |
@@ -301,7 +302,7 @@ lighter, the probe darker), microscope images in grey, and significance marked w
 
 | Chart | Bars | Compared after treatment |
 |---|---|---|
-| exp2 `fig2_before_after` | Annexin-V (exp1's buffer-only wells and exp2's annexin-V), negative control 1:3333 (exp1), probe 1:3333 (exp1 and exp2) | the probe vs the negative control at 1:3333 (Welch's t-test) |
+| exp2 `fig2_before_after` | Annexin-V (exp1's and exp2's annexin-V wells), negative control 1:3333 (exp1), probe 1:3333 (exp1 and exp2) | the probe vs the negative control at 1:3333 (Welch's t-test) |
 | exp2 `fig5_before_after_first_run` | exp2's controls, and 1:1000 (exp1's 1:1000 wells and W10) | each bar vs 1:1000 (Welch's t-test, Holm-corrected) |
 | exp2 `fig5b_before_after_first_run_without_bsa` | fig5 without BSA precoat | each bar vs 1:1000 (Welch's t-test, Holm-corrected) |
 | exp3 `fig6_before_after_second_run` | the media run and the probe run's 1:1000 | each bar vs 1:1000 (Welch's t-test, Holm-corrected) |
@@ -313,7 +314,7 @@ lighter, the probe darker), microscope images in grey, and significance marked w
 Each bar is compared with 1:1000 by a Welch's t-test, which doesn't assume the bars' wells vary alike
 (BSA precoat's wells vary far more than the others'), with the p-values Holm-corrected for comparing
 several bars with one. There is no fig1 and no Tests 1 to 3 in either: they need probe dilutions and
-buffer or negative controls at the same dilution.
+annexin-V or negative controls at the same dilution.
 
 ## Files and re-running
 
@@ -385,7 +386,7 @@ like the others.
   and only the latest save is used; otherwise each save is used as a field of its own. The report
   lists each decision.
 - A well is compared once it has images at both timepoints. In exp1, Test 1 compares every probe
-  dilution ("Probe 1:N") with "Buffer only", Test 2 each "Negative control 1:N" with the probe at the
+  dilution ("Probe 1:N") with "Annexin-V", Test 2 each "Negative control 1:N" with the probe at the
   same dilution, and Test 3 runs over every probe well (at least 3 dilutions). The fig1 curve needs at
   least 4 probe dilutions.
 - `BEFORE_AFTER` in `settings.py` lists the before/after bars, in order: in exp1, fig2's treatments; in
