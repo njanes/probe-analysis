@@ -26,14 +26,17 @@ EXCLUDE = {name: "400HV retake of a field also imaged at 360 V, which is used" f
     "after_ Mposctrl_1to1000_W9_3 (400HV).oir",
 ]}
 
-# Files saved under the wrong treatment, read as the name given here: W7 is a positive-control well (its before
-# images are Mposctrl)
-RENAME = {"after_ Mgfponly_1to1000_W7_3 (400HV).oir": "after_ Mposctrl_1to1000_W7_3 (400HV).oir"}
+# W7's only after image, saved under the Mgfponly name although W7 is a positive-control well (its before images
+# are Mposctrl). It was taken at 400 V with no 360 V field of its own, so using it meant scaling its signal from
+# the 9 beads imaged at both voltages. One well resting on one scaled image is weaker than an honest single well,
+# so it is left out and the positive control keeps W9 alone.
+EXCLUDE["after_ Mgfponly_1to1000_W7_3 (400HV).oir"] = "only after image of W7, taken at 400 V with no 360 V field"
 
-# Bead signal taken at 400 V, scaled to 360 V like the rest: file -> factor. At 400 V the same beads read 2.2 times
-# as bright (the 9 beads found in the W9 fields imaged at both voltages: slope of their signal at 400 V against
-# 360 V), so the factor is 1 / 2.2.
-SCALE = {"after_ Mgfponly_1to1000_W7_3 (400HV).oir": 0.45}
+# Files saved under the wrong treatment, read as the name given here
+RENAME = {}
+
+# Bead signal taken at another detector voltage, scaled to the rest: file -> factor
+SCALE = {}
 
 # Each well keeps at most this many images per timepoint: those with the most beads (beads are found in
 # transmitted light, so the choice never depends on fluorescence). select_images.py then moves the rest out of the
