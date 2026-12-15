@@ -132,12 +132,13 @@ def spread(n, half):
     return np.linspace(-half, half, n) if n > 1 else np.zeros(n)
 
 
-def linear_y(lo, hi, axis_title, tick_hi=None):
+def linear_y(lo, hi, axis_title, tick_hi=None, **axis_kw):
     """Y encoding builder for a linear axis from lo to hi, with nice tick values up to tick_hi (default hi). Its
-    axis line, Y.line (a layer to add to the chart), runs only from lo to the top tick, as in journal figures."""
+    axis line, Y.line (a layer to add to the chart), runs only from lo to the top tick, as in journal figures.
+    axis_kw goes to alt.Axis, for a figure that needs its own label or title size."""
     ticks = nice_ticks(lo, hi if tick_hi is None else tick_hi)
     scale = alt.Scale(domain=[lo, hi], nice=False, zero=False)
-    axis = alt.Axis(title=axis_title, values=ticks, format="d", domain=False)
+    axis = alt.Axis(title=axis_title, values=ticks, format="d", domain=False, **axis_kw)
 
     def Y(field):
         return alt.Y(f"{field}:Q", scale=scale, axis=axis)
@@ -250,19 +251,23 @@ if len(fit):                                       # analyze.py fits the curve o
     dom1x = [dils[0] * 1.6, dils[-1] / 1.6]                       # less diluted to the right
     curve = pd.DataFrame({"x": np.logspace(math.log10(dom1x[1]), math.log10(dom1x[0]), 200)})
     curve["y"] = fit.bottom + (fit.top - fit.bottom) / (1 + (curve["x"] / fit.D50) ** fit.hill)
-    # dilution labels; one that would overlap the label before it (at about 4.2 points a character) moves to a
-    # second line
+    # this figure stands alone in the chapter, so its text is larger than the shared sizes in save()
+    TICK1, TITLE1, EQ1 = 9, 11, 9.5
+    # dilution labels; one that would overlap the label before it (at about 0.52 points a character per point of
+    # font size) moves to a second line
     labels, prev = {}, None                        # prev = (x in points, label) of the last first-line label
     for d in dils:
         x, lab = W1 * math.log(dom1x[0] / d) / math.log(dom1x[0] / dom1x[1]), f"1:{d}"
-        if prev and x - prev[0] < 2.1 * (len(lab) + len(prev[1])):
+        if prev and x - prev[0] < 0.26 * TICK1 * (len(lab) + len(prev[1])):
             labels[d] = ["", lab]
         else:
             labels[d], prev = lab, (x, lab)
     scale1x = alt.Scale(type="log", domain=dom1x, nice=False)
-    axis1x = axis_labels(labels, size=7.5, labelOverlap=False, title="C2-GFP dilution ratio")
+    axis1x = axis_labels(labels, size=TICK1, labelOverlap=False, title="C2-GFP dilution ratio",
+                         titleFontSize=TITLE1)
     Y1 = linear_y(*padded(min(bars1["lo"].min(), resp["dF_pct"].min(), curve["y"].min(), 0),
-                          max(bars1["hi"].max(), resp["dF_pct"].max(), curve["y"].max())), "% fluorescence")
+                          max(bars1["hi"].max(), resp["dF_pct"].max(), curve["y"].max())), "% fluorescence",
+                  labelFontSize=TICK1, titleFontSize=TITLE1)
     equation = (f"y = {fit.bottom:.1f} + {fit.top - fit.bottom:.1f} / (1 + (D / {fit.D50:.0f})^{fit.hill:.2f})"
                 .replace("-", "−") + f"\nD = dilution factor (1:D); R² = {fit.r_squared:.2f}")
     fig1 = alt.layer(
@@ -272,7 +277,7 @@ if len(fit):                                       # analyze.py fits the curve o
                                                                         Y1("y")),
         alt.Chart(resp).mark_point(**FILLED).encode(alt.X("x:Q", scale=scale1x), Y1("dF_pct"), fill=FILL),
         *error_bars(bars1, alt.X("D:Q", scale=scale1x), Y1, mean_width=14),
-        text_at(equation, 8, 8, align="left", baseline="top", lineBreak="\n", fontSize=8, color=INK),
+        text_at(equation, 8, 8, align="left", baseline="top", lineBreak="\n", fontSize=EQ1, color=INK),
     ).properties(width=W1, height=H1)
     save(fig1, "fig1_dilution_response")
 
